@@ -1338,6 +1338,48 @@ body.marketplace-page {
     font-size: 12px;
 }
 
+.market-feedback-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid var(--market-line);
+    border-radius: 12px;
+    background: var(--market-surface);
+    box-shadow: var(--market-shadow);
+}
+
+.market-feedback-form {
+    display: grid;
+    gap: 17px;
+}
+
+.market-feedback-form .cust-label {
+    margin-top: 0;
+}
+
+.market-feedback-form textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.market-feedback-error {
+    margin: 6px 0 0;
+    color: #b42318;
+    font-size: 12px;
+}
+
+.market-feedback-note {
+    margin: -5px 0 0;
+    color: var(--market-muted);
+    font-size: 12px;
+}
+
+.market-feedback-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
 .market-footer-bottom {
     padding: 12px 0 0;
     border-top: 1px solid var(--market-line);
@@ -1588,6 +1630,18 @@ body.marketplace-page {
 }
 
 @media (max-width: 480px) {
+    .market-feedback-card {
+        padding: 20px;
+    }
+
+    .market-feedback-actions {
+        flex-direction: column-reverse;
+    }
+
+    .market-feedback-actions .market-button {
+        width: 100%;
+    }
+
     .market-hero {
         grid-template-columns: 1fr;
         min-height: auto;

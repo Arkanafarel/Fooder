@@ -104,6 +104,7 @@
                 <strong>Akun</strong>
                 @if (auth()->check() && auth()->user()->role === 'customer')
                     <a href="{{ route('customer.pesanan.index') }}">Pesanan Saya</a>
+                    <a href="{{ route('customer.feedback.create') }}">Feedback</a>
                 @elseif (auth()->guest())
                     <a href="{{ route('login') }}">Masuk</a>
                     <a href="{{ route('register') }}">Daftar</a>

@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{AdminController, PesananController, UserController,};
+use App\Http\Controllers\{AdminController, CustomerFeedbackController, PesananController, UserController,};
 use App\Http\Controllers\Seller\{TokoController, DashboardController, ProdukController, StokController, RiwayatController, LaporanController, PesananController  as SellerPesananController};
 
 Route::get('/register', [UserController::class, 'tampilkanFormDaftar'])->name('register');
@@ -36,6 +36,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/customer/feedback', [CustomerFeedbackController::class, 'create'])->name('customer.feedback.create');
+    Route::post('/customer/feedback', [CustomerFeedbackController::class, 'store'])->name('customer.feedback.store');
+
     Route::post('/customer/keranjang/items', [PesananController::class, 'addToCart'])->name('customer.keranjang.add');
     Route::patch('/customer/keranjang/items/{produk}', [PesananController::class, 'updateCart'])->name('customer.keranjang.update');
     Route::delete('/customer/keranjang/items/{produk}', [PesananController::class, 'removeFromCart'])->name('customer.keranjang.remove');
