@@ -34,15 +34,21 @@
             <strong class="market-detail-price">Rp {{ number_format($produk->harga, 0, ',', '.') }}</strong>
             <p class="market-detail-description">{{ $produk->deskripsi ?: 'Menu pilihan yang disiapkan oleh toko.' }}</p>
 
-            <form class="market-detail-form" action="{{ route('customer.keranjang.add') }}" method="POST">
-                @csrf
-                <input type="hidden" name="produk_id" value="{{ $produk->id }}">
-                <label for="jumlah">Jumlah pesanan</label>
-                <div class="market-detail-order">
-                    <input class="market-quantity-input" type="number" id="jumlah" name="jumlah" min="1" max="{{ $produk->stok }}" value="1" required>
-                    <button class="market-button" type="submit"><i class="fa-solid fa-bag-shopping"></i> Tambah ke keranjang</button>
-                </div>
-            </form>
+            @if (auth()->check() && auth()->user()->role === 'customer')
+                <form class="market-detail-form" action="{{ route('customer.keranjang.add') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="produk_id" value="{{ $produk->id }}">
+                    <label for="jumlah">Jumlah pesanan</label>
+                    <div class="market-detail-order">
+                        <input class="market-quantity-input" type="number" id="jumlah" name="jumlah" min="1" max="{{ $produk->stok }}" value="1" required>
+                        <button class="market-button" type="submit"><i class="fa-solid fa-bag-shopping"></i> Tambah ke keranjang</button>
+                    </div>
+                </form>
+            @elseif (auth()->guest())
+                <a class="market-button" href="{{ route('login') }}"><i class="fa-solid fa-right-to-bracket"></i> Masuk untuk memesan</a>
+            @else
+                <span class="market-stock">Khusus akun customer untuk memesan</span>
+            @endif
             <a class="market-text-link market-back-link" href="{{ route('customer.toko.show', $produk->toko_id) }}">
                 <i class="fa-solid fa-arrow-left"></i> Kembali ke toko
             </a>

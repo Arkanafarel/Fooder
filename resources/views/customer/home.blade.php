@@ -13,20 +13,12 @@
             <a class="market-button market-button-light" href="{{ route('customer.menu.index') }}">
                 Jelajahi menu <i class="fa-solid fa-arrow-right"></i>
             </a>
+            @guest
+                <a class="market-button market-login-cta" href="{{ route('login') }}">Masuk untuk memesan</a>
+            @endguest
         </div>
         <div class="market-hero-art" aria-hidden="true">
-            @if ($highlight?->gambar)
-                <img src="{{ asset('storage/' . $highlight->gambar) }}" alt="">
-            @else
-                <span class="market-hero-plate"><i class="fa-solid fa-bowl-food"></i></span>
-            @endif
-            <div class="market-hero-note">
-                <span>Mulai dari</span>
-                <strong>{{ $highlight ? 'Rp ' . number_format($highlight->harga, 0, ',', '.') : 'menu pilihan' }}</strong>
-                @if ($highlight)
-                    <small>{{ $highlight->nama_produk }}</small>
-                @endif
-            </div>
+            <img src="{{ asset('images/customer-hero-food.png') }}" alt="">
         </div>
         <div class="market-hero-spark market-hero-spark-one" aria-hidden="true">✦</div>
         <div class="market-hero-spark market-hero-spark-two" aria-hidden="true">✦</div>
@@ -81,14 +73,22 @@
                             </div>
                             <div class="market-product-bottom">
                                 <strong class="market-price">Rp {{ number_format($item->harga, 0, ',', '.') }}</strong>
-                                <form action="{{ route('customer.keranjang.add') }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="produk_id" value="{{ $item->id }}">
-                                    <input type="hidden" name="jumlah" value="1">
-                                    <button class="market-add-button" type="submit" aria-label="Tambah {{ $item->nama_produk }} ke keranjang">
+                                @if (auth()->check() && auth()->user()->role === 'customer')
+                                    <form action="{{ route('customer.keranjang.add') }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="produk_id" value="{{ $item->id }}">
+                                        <input type="hidden" name="jumlah" value="1">
+                                        <button class="market-add-button" type="submit" aria-label="Tambah {{ $item->nama_produk }} ke keranjang">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </form>
+                                @elseif (auth()->guest())
+                                    <a class="market-add-button" href="{{ route('login') }}" aria-label="Masuk untuk memesan {{ $item->nama_produk }}">
                                         <i class="fa-solid fa-plus"></i>
-                                    </button>
-                                </form>
+                                    </a>
+                                @else
+                                    <span class="market-stock">Khusus customer</span>
+                                @endif
                             </div>
                         </div>
                     </article>

@@ -42,7 +42,7 @@ class UserController extends Controller
     
         $request->session()->regenerate();
     
-        return redirect()->route('customer.home');
+        return redirect()->intended(route('customer.home'));
     }    
 
     public function prosesMasuk(Request $request)
@@ -79,7 +79,7 @@ class UserController extends Controller
             case 'seller':
                 return redirect()->route('seller.dashboard');
             default:
-                return redirect()->route('customer.home');
+                return redirect()->intended(route('customer.home'));
         }
     }
 

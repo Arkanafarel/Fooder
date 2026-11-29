@@ -297,6 +297,19 @@ body.marketplace-page {
     max-width: 600px;
 }
 
+.market-hero .market-login-cta {
+    margin-left: 8px;
+    border-color: rgba(255, 255, 255, .65);
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+}
+
+.market-hero .market-login-cta:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, .24);
+    color: #fff;
+}
+
 .market-eyebrow,
 .market-section-kicker {
     display: inline-flex;
@@ -399,46 +412,31 @@ body.marketplace-page {
 }
 
 .market-hero-art {
-    position: relative;
-    display: grid;
-    min-height: 260px;
-    place-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 56%;
+    overflow: hidden;
+    isolation: isolate;
 }
 
 .market-hero-art::before {
     position: absolute;
-    width: min(360px, 90%);
-    aspect-ratio: 1;
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 50%;
-    background: rgba(255, 185, 95, .18);
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(211, 57, 19, .88), rgba(211, 57, 19, .58) 28%, rgba(248, 117, 45, .48));
     content: "";
 }
 
 .market-hero-art > img {
-    position: relative;
-    z-index: 1;
-    width: min(320px, 86%);
-    aspect-ratio: 1;
-    border: 9px solid rgba(255, 255, 255, .24);
-    border-radius: 50%;
+    position: absolute;
+    inset: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
     object-fit: cover;
-    box-shadow: 0 20px 45px rgba(60, 16, 0, .25);
-}
-
-.market-hero-plate {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    width: min(300px, 78%);
-    aspect-ratio: 1;
-    place-items: center;
-    border: 10px solid rgba(255, 255, 255, .2);
-    border-radius: 50%;
-    background: #fff1df;
-    color: #d54b19;
-    font-size: clamp(70px, 11vw, 130px);
-    box-shadow: 0 20px 45px rgba(60, 16, 0, .25);
+    filter: blur(2px) saturate(.72);
 }
 
 .market-hero-note {
@@ -1481,9 +1479,8 @@ body.marketplace-page {
         min-height: 205px;
     }
 
-    .market-hero-art > img,
-    .market-hero-plate {
-        width: 82%;
+    .market-hero-art > img {
+        width: calc(100% + 10px);
     }
 
     .market-hero-note {
@@ -1599,21 +1596,11 @@ body.marketplace-page {
 
     .market-hero-art {
         position: absolute;
-        right: -45px;
-        bottom: -34px;
-        width: 190px;
-        min-height: 190px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 60%;
         opacity: .48;
-    }
-
-    .market-hero-art::before {
-        width: 170px;
-    }
-
-    .market-hero-art > img,
-    .market-hero-plate {
-        width: 145px;
-        border-width: 5px;
     }
 
     .market-hero-note,

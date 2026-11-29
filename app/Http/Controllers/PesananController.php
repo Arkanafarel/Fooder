@@ -77,6 +77,8 @@ class PesananController extends Controller
 
     public function addToCart(Request $request)
     {
+        $this->authorizeCustomer();
+
         $validated = $request->validate([
             'produk_id' => 'required|integer|exists:produk,id',
             'jumlah' => 'required|integer|min:1',
@@ -106,6 +108,8 @@ class PesananController extends Controller
 
     public function updateCart(Request $request, Produk $produk)
     {
+        $this->authorizeCustomer();
+
         $validated = $request->validate(['jumlah' => 'required|integer|min:1']);
         $cart = $request->session()->get('customer_cart', ['toko_id' => null, 'items' => []]);
 
@@ -124,6 +128,8 @@ class PesananController extends Controller
 
     public function removeFromCart(Request $request, Produk $produk)
     {
+        $this->authorizeCustomer();
+
         $cart = $request->session()->get('customer_cart', ['toko_id' => null, 'items' => []]);
         if (!array_key_exists($produk->id, $cart['items'] ?? [])) {
             return back()->withErrors(['cart' => 'Menu tersebut tidak ada di keranjang.']);
@@ -141,6 +147,8 @@ class PesananController extends Controller
 
     public function checkout(Request $request)
     {
+        $this->authorizeCustomer();
+
         $items = [];
         $totalHarga = 0;
         $cart = $request->session()->get('customer_cart', ['toko_id' => null, 'items' => []]);
