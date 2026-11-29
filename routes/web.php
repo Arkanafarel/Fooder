@@ -10,11 +10,6 @@ Route::get('/', [UserController::class, 'berandaCustomer']);
 Route::get('/login', [UserController::class, 'tampilkanFormMasuk'])->name('login');
 Route::post('/login', [UserController::class, 'prosesMasuk'])->name('login.store');
 Route::post('/logout', [UserController::class, 'prosesKeluar'])->name('logout');
-Route::get('/home', [UserController::class, 'berandaCustomer'])->name('customer.home');
-Route::get('/store/dashboard', [UserController::class, 'dashboardToko'])->name('store.dashboard');
-Route::get('/customer/menu', [PesananController::class, 'menu'])->name('customer.menu.index');
-Route::get('/customer/menu/{produk}', [PesananController::class, 'detailMenu'])->name('customer.menu.show');
-Route::get('/customer/toko/{toko}', [PesananController::class, 'detailToko'])->name('customer.toko.show');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
@@ -40,7 +35,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::delete('feedback/{feedback}', [AdminFeedbackController::class, 'destroy'])->name('feedback.destroy');
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'customer'])->group(function () {
+    Route::get('/home', [UserController::class, 'berandaCustomer'])->name('customer.home');
+    Route::get('/customer/menu', [PesananController::class, 'menu'])->name('customer.menu.index');
+    Route::get('/customer/menu/{produk}', [PesananController::class, 'detailMenu'])->name('customer.menu.show');
+    Route::get('/customer/toko/{toko}', [PesananController::class, 'detailToko'])->name('customer.toko.show');
+
     Route::get('/customer/feedback', [CustomerFeedbackController::class, 'create'])->name('customer.feedback.create');
     Route::post('/customer/feedback', [CustomerFeedbackController::class, 'store'])->name('customer.feedback.store');
 
@@ -62,7 +62,8 @@ Route::middleware(['auth'])->group(function () {
 
 Route::prefix('seller')->name('seller.')->middleware(['auth', 'seller'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
+    
+    Route::get('/store/dashboard', [UserController::class, 'dashboardToko'])->name('store.dashboard');
     Route::get('/produk', [ProdukController::class, 'index'])->name('produk');
     Route::post('/produk', [ProdukController::class, 'store'])->name('produk.store');
     Route::get('/stok', [StokController::class, 'index'])->name('stok');
