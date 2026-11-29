@@ -32,13 +32,15 @@
             </form>
 
             <div class="market-header-actions">
-                <a class="market-cart-link" href="{{ route('customer.pesanan.checkout') }}" aria-label="Keranjang, {{ $cartCount }} item">
-                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                    <span>Keranjang</span>
-                    @if ($cartCount > 0)
-                        <b>{{ $cartCount }}</b>
-                    @endif
-                </a>
+                @if (auth()->guest() || auth()->user()->role === 'customer')
+                    <a class="market-cart-link" href="{{ route('customer.pesanan.checkout') }}" aria-label="Keranjang, {{ $cartCount }} item">
+                        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                        <span>Keranjang</span>
+                        @if ($cartCount > 0)
+                            <b>{{ $cartCount }}</b>
+                        @endif
+                    </a>
+                @endif
                 @auth
                     <span class="market-account">
                         <span class="market-avatar">{{ mb_substr(auth()->user()->name, 0, 1) }}</span>
@@ -56,7 +58,9 @@
                 <a href="{{ route('customer.home') }}#toko">Toko &amp; Kantin</a>
                 <a class="{{ request()->routeIs('customer.menu.*') ? 'active' : '' }}" href="{{ route('customer.menu.index') }}">Menu Pilihan</a>
                 @auth
-                    <a class="{{ request()->routeIs('customer.pesanan.index') ? 'active' : '' }}" href="{{ route('customer.pesanan.index') }}">Pesanan Saya</a>
+                    @if (auth()->user()->role === 'customer')
+                        <a class="{{ request()->routeIs('customer.pesanan.index') ? 'active' : '' }}" href="{{ route('customer.pesanan.index') }}">Pesanan Saya</a>
+                    @endif
                     <form class="market-logout" method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit">Keluar</button>
@@ -98,12 +102,12 @@
             </div>
             <div>
                 <strong>Akun</strong>
-                @auth
+                @if (auth()->check() && auth()->user()->role === 'customer')
                     <a href="{{ route('customer.pesanan.index') }}">Pesanan Saya</a>
-                @else
+                @elseif (auth()->guest())
                     <a href="{{ route('login') }}">Masuk</a>
                     <a href="{{ route('register') }}">Daftar</a>
-                @endauth
+                @endif
             </div>
         </div>
         <div class="market-footer-bottom">© {{ date('Y') }} Fooder. Pilihan kuliner untuk setiap hari.</div>

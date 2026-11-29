@@ -69,12 +69,18 @@
                                     <strong class="market-price">Rp {{ number_format($item->harga, 0, ',', '.') }}</strong>
                                     <span class="market-stock">Stok {{ $item->stok }}</span>
                                 </div>
-                                <form action="{{ route('customer.keranjang.add') }}" method="POST">
-                                    @csrf
-                                    <input type="hidden" name="produk_id" value="{{ $item->id }}">
-                                    <input type="hidden" name="jumlah" value="1">
-                                    <button class="market-button market-button-small" type="submit"><i class="fa-solid fa-plus"></i> Tambah</button>
-                                </form>
+                                @if (auth()->check() && auth()->user()->role === 'customer')
+                                    <form action="{{ route('customer.keranjang.add') }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="produk_id" value="{{ $item->id }}">
+                                        <input type="hidden" name="jumlah" value="1">
+                                        <button class="market-button market-button-small" type="submit"><i class="fa-solid fa-plus"></i> Tambah</button>
+                                    </form>
+                                @elseif (auth()->guest())
+                                    <a class="market-button market-button-small" href="{{ route('login') }}"><i class="fa-solid fa-right-to-bracket"></i> Masuk</a>
+                                @else
+                                    <span class="market-stock">Khusus customer</span>
+                                @endif
                             </div>
                         </div>
                     </article>

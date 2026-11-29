@@ -6,7 +6,7 @@ use App\Http\Controllers\Seller\{TokoController, DashboardController, ProdukCont
 
 Route::get('/register', [UserController::class, 'tampilkanFormDaftar'])->name('register');
 Route::post('/register', [UserController::class, 'prosesDaftar']);
-Route::get('/', fn() => redirect()->route('admin.dashboard'));
+Route::get('/', [UserController::class, 'berandaCustomer']);
 Route::get('/login', [UserController::class, 'tampilkanFormMasuk'])->name('login');
 Route::post('/login', [UserController::class, 'prosesMasuk'])->name('login.store');
 Route::post('/logout', [UserController::class, 'prosesKeluar'])->name('logout');
@@ -15,10 +15,6 @@ Route::get('/store/dashboard', [UserController::class, 'dashboardToko'])->name('
 Route::get('/customer/menu', [PesananController::class, 'menu'])->name('customer.menu.index');
 Route::get('/customer/menu/{produk}', [PesananController::class, 'detailMenu'])->name('customer.menu.show');
 Route::get('/customer/toko/{toko}', [PesananController::class, 'detailToko'])->name('customer.toko.show');
-Route::post('/customer/keranjang/items', [PesananController::class, 'addToCart'])->name('customer.keranjang.add');
-Route::patch('/customer/keranjang/items/{produk}', [PesananController::class, 'updateCart'])->name('customer.keranjang.update');
-Route::delete('/customer/keranjang/items/{produk}', [PesananController::class, 'removeFromCart'])->name('customer.keranjang.remove');
-Route::get('/customer/keranjang', [PesananController::class, 'checkout'])->name('customer.pesanan.checkout');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
@@ -40,6 +36,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::post('/customer/keranjang/items', [PesananController::class, 'addToCart'])->name('customer.keranjang.add');
+    Route::patch('/customer/keranjang/items/{produk}', [PesananController::class, 'updateCart'])->name('customer.keranjang.update');
+    Route::delete('/customer/keranjang/items/{produk}', [PesananController::class, 'removeFromCart'])->name('customer.keranjang.remove');
+    Route::get('/customer/keranjang', [PesananController::class, 'checkout'])->name('customer.pesanan.checkout');
+
     Route::get('/customer/pesanan', [PesananController::class, 'index'])->name('customer.pesanan.index');
     Route::post('/customer/pesanan', [PesananController::class, 'store'])->name('customer.pesanan.store');
     Route::get('/customer/pesanan/{pesanan}', [PesananController::class, 'show'])->name('customer.pesanan.show');
