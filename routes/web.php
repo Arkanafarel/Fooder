@@ -55,7 +55,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/customer/pesanan/{pesanan}/struk', [PesananController::class, 'struk'])->name('customer.pesanan.struk');
 });
 
-Route::prefix('seller')->name('seller.')->group(function () {
+Route::prefix('seller')->name('seller.')->middleware(['auth', 'seller'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/produk', [ProdukController::class, 'index'])->name('produk');

@@ -49,7 +49,8 @@ class AdminController extends Controller
             'password' => 'required|min:8',
             'role' => 'required|in:admin,seller,customer',
         ]);
-        User::create($d);
+        $user = User::create($d);
+        $this->ensureSellerHasStore($user);
         return redirect()->route('admin.users')->with('ok', 'Pengguna berhasil ditambahkan.');
     }
 
@@ -72,7 +73,17 @@ class AdminController extends Controller
             unset($d['password']);
         }
         $user->update($d);
+        $this->ensureSellerHasStore($user);
         return redirect()->route('admin.users')->with('ok', 'Pengguna diperbarui.');
+    }
+
+    private function ensureSellerHasStore(User $user): void
+    {
+        if ($user->role === 'seller' && !$user->toko()->exists()) {
+            $user->toko()->create([
+                'nama_toko' => 'Toko ' . $user->nama,
+            ]);
+        }
     }
 
     public function userDestroy(User $user)
