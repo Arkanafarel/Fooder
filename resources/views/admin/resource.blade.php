@@ -17,6 +17,7 @@
         </form>
     @endif
 
+    <div class="table-wrap">
     <table class="table">
         @if($type === 'stores')
             <thead>
@@ -228,6 +229,7 @@
             </tbody>
         @endif
     </table>
+    </div>
 
     <div style="margin-top:20px;">
         {{ $items->links() }}

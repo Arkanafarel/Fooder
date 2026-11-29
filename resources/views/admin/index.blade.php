@@ -19,9 +19,10 @@
             @endif
         </form>
 
-        <a class="btn" href="{{ route('admin.'.$type.'.create') }}">+ Tambah {{ $title }}</a>
+        <a class="btn" href="{{ route('admin.'.$type.'.create') }}"><i class="fa-solid fa-plus"></i> Tambah {{ $title }}</a>
     </div>
 
+    <div class="table-wrap">
     <table class="table">
         <thead>
             <tr>
@@ -34,7 +35,7 @@
                     <th>Jumlah Produk</th>
                 @endif
                 <th>Tanggal Terdaftar</th>
-                <th style="text-align:right;">Aksi</th>
+                <th style="text-align:center;">Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -59,13 +60,15 @@
                         </td>
                     @endif
                     <td>{{ $item->created_at?->format('d M Y, H:i') ?? '-' }}</td>
-                    <td style="text-align:right;">
-                        <a href="{{ route('admin.'.$type.'.edit', $item) }}" class="btn" style="background:#f1f5f9; color:#334155; padding:6px 12px; font-size:13px; margin-right:4px;">Edit</a>
-                        <form style="display:inline" method="post" action="{{ route('admin.'.$type.'.destroy', $item) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button class="danger" style="cursor:pointer; font-size:13px; padding:6px 10px; border-radius:8px;">Hapus</button>
-                        </form>
+                    <td style="text-align:center; white-space:nowrap;">
+                        <div class="table-actions">
+                            <a href="{{ route('admin.'.$type.'.edit', $item) }}" class="btn-action btn-secondary">Edit</a>
+                            <form style="display:inline; margin:0;" method="post" action="{{ route('admin.'.$type.'.destroy', $item) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-action danger">Hapus</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             @empty
@@ -77,6 +80,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 
     <div style="margin-top:20px;">
         {{ $items->links() }}

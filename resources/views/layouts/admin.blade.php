@@ -1,186 +1,60 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? 'Statistik' }} — FoodOrder Admin</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{{ $title ?? 'Dashboard' }} — FoodOrder Admin Center</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/sidebarSeller.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/menuSeller.css') }}">
     <style>
         :root {
-            --primary: #f97316;
+            --primary: #ff642f;
             --primary-hover: #ea580c;
-            --primary-light: #fff7ed;
-            --text-main: #1e293b;
+            --primary-soft: #fff0eb;
+            --text-main: #0f172a;
+            --text-body: #334155;
             --text-muted: #64748b;
-            --bg-page: #f8fafc;
-            --bg-card: #ffffff;
-            --border-color: #e2e8f0;
-            --radius: 12px;
+            --m: #64748b;
+            --c: #ff642f;
+            --border-color: #eef2f6;
         }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            background: var(--bg-page);
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            color: var(--text-main);
-            -webkit-font-smoothing: antialiased;
-        }
-        .layout {
-            display: flex;
-            min-height: 100vh;
-        }
-        .side {
-            width: 250px;
-            background: #ffffff;
-            border-right: 1px solid var(--border-color);
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            padding: 24px 16px;
+        .admin-orange-container {
             display: flex;
             flex-direction: column;
-            z-index: 10;
+            gap: 20px;
+            padding: 16px 24px 32px 24px;
+            width: 100%;
+            min-height: calc(100vh - 64px);
+            background: var(--color-primary, #ff642f);
+            box-sizing: border-box;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--primary);
-            padding: 0 12px 24px 12px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
-        }
-        .nav {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .nav a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            border-radius: var(--radius);
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.15s ease;
-        }
-        .nav a:hover {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-        .nav a.active {
-            background: var(--primary);
-            color: #ffffff;
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
-        }
-        .nav-icon {
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-        }
-        .side-footer {
-            border-top: 1px solid var(--border-color);
-            padding-top: 16px;
-            margin-top: auto;
-        }
-        .main {
-            margin-left: 250px;
-            flex: 1;
-            padding: 32px 40px;
-            max-width: 1440px;
-        }
-        .top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 28px;
-        }
-        .top h1 {
-            margin: 0;
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            color: #0f172a;
-        }
-        .user-pill {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            padding: 6px 14px;
-            border-radius: 99px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #334155;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-        }
-        .user-avatar {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 700;
+        .admin-orange-container > * {
+            width: 100%;
         }
         .card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 24px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
-            margin-bottom: 24px;
-        }
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-        .stat {
             background: #ffffff;
-            border: 1px solid var(--border-color);
             border-radius: 14px;
-            padding: 18px;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .stat:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.05);
-        }
-        .stat small {
-            display: block;
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-        }
-        .stat strong {
-            display: block;
-            font-size: 26px;
-            font-weight: 800;
-            margin-top: 6px;
-            color: #0f172a;
+            padding: 22px 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            margin-bottom: 0;
         }
         .grid {
             display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 24px;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 20px;
+            width: 100%;
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #eef2f6;
+            border-radius: 10px;
         }
         .table {
             width: 100%;
@@ -190,65 +64,92 @@
         }
         .table th {
             text-align: left;
-            padding: 12px 14px;
+            padding: 12px 16px;
             color: var(--text-muted);
-            font-weight: 600;
-            font-size: 12px;
+            font-weight: 700;
+            font-size: 11.5px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             border-bottom: 1px solid var(--border-color);
             background: #f8fafc;
+            white-space: nowrap;
+        }
+        .table th:not(:last-child),
+        .table td:not(:last-child) {
+            border-right: 1px solid #eef2f6;
         }
         .table td {
             text-align: left;
-            padding: 14px;
+            padding: 13px 16px;
             border-bottom: 1px solid #f1f5f9;
-            color: #334155;
+            color: var(--text-body);
             vertical-align: middle;
         }
-        .table tr:last-child td {
-            border-bottom: none;
-        }
-        .table tbody tr:hover td {
-            background: #f8fafc;
-        }
+        .table tr:last-child td { border-bottom: none; }
+        .table tbody tr:hover td { background: #fffaf8; }
         .badge {
             display: inline-flex;
             align-items: center;
-            padding: 4px 10px;
-            border-radius: 99px;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 6px;
             font-size: 12px;
             line-height: 1;
+            font-weight: 600;
+        }
+        .table-actions {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 72px;
+            height: 32px;
+            padding: 0 12px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: all 0.15s ease;
         }
         .btn {
             background: var(--primary);
             color: #ffffff;
             border: 0;
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 9px 16px;
+            font-family: inherit;
             font-size: 13.5px;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             cursor: pointer;
             transition: all 0.15s ease;
         }
-        .btn:hover {
-            background: var(--primary-hover);
-        }
+        .btn:hover { background: var(--primary-hover); }
         .btn-secondary {
-            background: #f1f5f9;
-            color: #334155;
+            background: #f8fafc;
+            color: var(--text-main);
+            border: 1px solid #e2e8f0;
         }
         .btn-secondary:hover {
-            background: #e2e8f0;
+            background: #fff7ed;
+            border-color: #fed7aa;
+            color: var(--primary);
         }
         .input {
             padding: 9px 13px;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
             font-family: inherit;
             font-size: 13.5px;
             color: var(--text-main);
@@ -258,100 +159,225 @@
         }
         .input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
-        }
-        .flash {
-            padding: 14px 18px;
-            background: #f0fdf4;
-            color: #15803d;
-            border: 1px solid #bbf7d0;
-            border-radius: var(--radius);
-            margin-bottom: 20px;
-            font-weight: 500;
-            font-size: 14px;
+            box-shadow: 0 0 0 3px rgba(255, 100, 47, 0.14);
         }
         .danger {
             color: #dc2626;
             background: #fee2e2;
             border: 0;
             cursor: pointer;
+            font-family: inherit;
             font-weight: 600;
             padding: 8px 12px;
             border-radius: 8px;
             transition: background 0.15s ease;
         }
-        .danger:hover {
-            background: #fecaca;
+        .danger:hover { background: #fecaca; }
+        .Sidebar {
+            border-right: 1px solid #eef2f6;
+            overflow: hidden;
         }
-        @media(max-width: 900px) {
-            .side {
-                position: static;
-                width: 100%;
-                height: auto;
-                border-right: none;
-                border-bottom: 1px solid var(--border-color);
-            }
-            .layout { flex-direction: column; }
-            .main { margin-left: 0; padding: 20px; }
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+        .side-nav {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .MainWrapper {
+            background: var(--color-primary, #ff642f);
+        }
+        .topbar {
+            background: #ffffff;
+            margin: 16px 24px 0 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            transition: background 0.2s ease, backdrop-filter 0.2s ease, box-shadow 0.2s ease;
+        }
+        .topbar.scrolled {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+        }
+        @media (max-width: 900px) {
             .grid { grid-template-columns: 1fr; }
-            .nav { flex-direction: row; overflow-x: auto; padding-bottom: 8px; }
-            .nav a { white-space: nowrap; }
         }
     </style>
 </head>
 <body>
-<div class="layout">
-    <aside class="side">
-        <div class="brand">
-            FoodOrder
-        </div>
-        <nav class="nav">
-            @php
-                $menus = [
-                    'dashboard' => ['label' => 'Dashboard', 'icon' => ''],
-                    'users' => ['label' => 'Pengguna', 'icon' => ''],
-                    'categories' => ['label' => 'Kategori', 'icon' => ''],
-                    'stores' => ['label' => 'Toko / Resto', 'icon' => ''],
-                    'orders' => ['label' => 'Monitoring Pesanan', 'icon' => ''],
-                    'payments' => ['label' => 'Monitoring Pembayaran', 'icon' => ''],
-                ];
-            @endphp
-            @foreach($menus as $route => $item)
-                <a class="{{ request()->routeIs('admin.'.$route.'*') ? 'active' : '' }}" href="{{ route('admin.'.$route) }}">
-                    @if($item['icon'])<span class="nav-icon">{{ $item['icon'] }}</span>@endif
-                    <span>{{ $item['label'] }}</span>
+    <div class="Layout">
+        <aside class="Sidebar">
+            <div class="sidebar-top">
+                <a href="{{ route('admin.dashboard') }}" class="brand">
+                    <span class="brand-logo-text">FOODER</span>
+                    <div class="brand-details">
+                        <span class="brand-title-sub">FoodOrder</span>
+                        <span class="brand-subtitle-sub">ADMIN CENTER</span>
+                    </div>
                 </a>
-            @endforeach
-        </nav>
-        <div class="side-footer">
-            <form method="post" action="{{ route('logout') }}">
-                @csrf
-                <button class="danger" style="width:100%; text-align:center;">Keluar</button>
-            </form>
-        </div>
-    </aside>
 
-    <main class="main">
-        <div class="top">
-            <div>
-                <h1>{{ $title ?? 'Statistik Admin' }}</h1>
+                <div class="menu-section-label">MENU ADMIN</div>
+
+                <nav class="side-nav">
+                    @php
+                        $monitoringGroupActive = request()->routeIs('admin.orders*', 'admin.payments*', 'admin.queues*', 'admin.stock-history*');
+                    @endphp
+
+                    <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                        <div class="side-nav-content">
+                            <span class="side-nav-icon"><i class="fa-solid fa-shapes"></i></span>
+                            <span>Dashboard</span>
+                        </div>
+                    </a>
+
+                    <a class="{{ request()->routeIs('admin.users*') ? 'active' : '' }}" href="{{ route('admin.users') }}">
+                        <div class="side-nav-content">
+                            <span class="side-nav-icon"><i class="fa-solid fa-users"></i></span>
+                            <span>Pengguna</span>
+                        </div>
+                    </a>
+
+                    <a class="{{ request()->routeIs('admin.categories*') ? 'active' : '' }}" href="{{ route('admin.categories') }}">
+                        <div class="side-nav-content">
+                            <span class="side-nav-icon"><i class="fa-solid fa-tags"></i></span>
+                            <span>Kategori</span>
+                        </div>
+                    </a>
+
+                    <a class="{{ request()->routeIs('admin.stores*') ? 'active' : '' }}" href="{{ route('admin.stores') }}">
+                        <div class="side-nav-content">
+                            <span class="side-nav-icon"><i class="fa-solid fa-store"></i></span>
+                            <span>Toko &amp; Kantin</span>
+                        </div>
+                    </a>
+
+                    <a class="{{ request()->routeIs('admin.products*') ? 'active' : '' }}" href="{{ route('admin.products') }}">
+                        <div class="side-nav-content">
+                            <span class="side-nav-icon"><i class="fa-solid fa-bowl-food"></i></span>
+                            <span>Produk Menu</span>
+                        </div>
+                    </a>
+
+                    <div class="side-nav-group {{ $monitoringGroupActive ? 'open' : '' }}">
+                        <button type="button" class="side-nav-group-toggle {{ $monitoringGroupActive ? 'active' : '' }}" aria-expanded="{{ $monitoringGroupActive ? 'true' : 'false' }}" aria-controls="admin-monitoring-links">
+                            <span class="side-nav-content">
+                                <span class="side-nav-icon"><i class="fa-solid fa-chart-line"></i></span>
+                                <span>Monitoring</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down side-nav-group-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="side-nav-submenu" id="admin-monitoring-links" {{ $monitoringGroupActive ? '' : 'hidden' }}>
+                            <a class="side-nav-subitem {{ request()->routeIs('admin.orders*') ? 'active' : '' }}" href="{{ route('admin.orders') }}">
+                                <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                                <span>Pesanan</span>
+                            </a>
+                            <a class="side-nav-subitem {{ request()->routeIs('admin.payments*') ? 'active' : '' }}" href="{{ route('admin.payments') }}">
+                                <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+                                <span>Pembayaran</span>
+                            </a>
+                            <a class="side-nav-subitem {{ request()->routeIs('admin.queues*') ? 'active' : '' }}" href="{{ route('admin.queues') }}">
+                                <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
+                                <span>Antrean</span>
+                            </a>
+                            <a class="side-nav-subitem {{ request()->routeIs('admin.stock-history*') ? 'active' : '' }}" href="{{ route('admin.stock-history') }}">
+                                <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                                <span>Histori Stok</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
             </div>
-            <div class="user-pill">
-                <span class="user-avatar">{{ substr(auth()->user()?->nama ?? 'A', 0, 1) }}</span>
-                <span>{{ auth()->user()?->nama ?? 'Administrator' }}</span>
-                <span class="badge" style="background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:700;">ADMIN</span>
+
+            <div class="side-footer">
+                <form method="post" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn-sidebar-logout">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Keluar</span>
+                    </button>
+                </form>
             </div>
+        </aside>
+
+        <div class="MainWrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <span class="topbar-merchant-title">Panel Administrator</span>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="user-profile-pill">
+                        <div class="user-avatar-circle">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div class="user-meta-info">
+                            <span class="user-store-name">{{ auth()->user()?->nama ?? 'Administrator' }}</span>
+                            <span class="user-role-tag">ADMIN</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="MainContent main-content-orange">
+                <div class="admin-orange-container">
+                    @if(session('ok'))
+                        <div class="flash" role="status" aria-live="polite" style="margin-bottom:0;">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>{{ session('ok') }}</span>
+                        </div>
+                    @endif
+                    @if($errors->any())
+                        <div class="flash flash-error" role="alert" aria-live="assertive" style="margin-bottom:0;">
+                            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                            <span>{{ $errors->first() }}</span>
+                        </div>
+                    @endif
+
+                    @if(!request()->routeIs('admin.dashboard'))
+                        <div class="dashboard-header-card" style="margin-bottom:0;">
+                            <h1 class="dashboard-header-title">{{ $title ?? 'Statistik Admin' }}</h1>
+                        </div>
+                    @endif
+
+                    @yield('content')
+                </div>
+            </main>
         </div>
+    </div>
 
-        @if(session('ok'))
-            <div class="flash">{{ session('ok') }}</div>
-        @endif
-        @if($errors->any())
-            <div class="flash" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;">{{ $errors->first() }}</div>
-        @endif
+    <script>
+        document.querySelectorAll('.flash').forEach(function (alert) {
+            window.setTimeout(function () {
+                alert.classList.add('flash-dismissed');
+                window.setTimeout(function () {
+                    alert.remove();
+                }, 220);
+            }, 3500);
+        });
 
-        @yield('content')
-    </main>
-</div>
+        document.querySelectorAll('.side-nav-group-toggle').forEach(function (toggle) {
+            toggle.addEventListener('click', function () {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                const submenu = document.getElementById(toggle.getAttribute('aria-controls'));
+                toggle.setAttribute('aria-expanded', String(!expanded));
+                toggle.closest('.side-nav-group').classList.toggle('open', !expanded);
+                submenu.hidden = expanded;
+            });
+        });
+
+        const topbar = document.querySelector('.topbar');
+        if (topbar) {
+            window.addEventListener('scroll', function () {
+                topbar.classList.toggle('scrolled', window.scrollY > 10);
+            }, { passive: true });
+        }
+    </script>
 </body>
 </html>

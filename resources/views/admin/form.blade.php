@@ -47,8 +47,8 @@
         @endif
 
         <div style="display:flex; gap:10px;">
-            <button class="btn" type="submit">Simpan Data</button>
-            <a href="{{ route('admin.'.$type) }}" class="btn" style="background:#f1f5f9; color:#475569;">Batal</a>
+            <button class="btn" type="submit"><i class="fa-solid fa-check"></i> Simpan Data</button>
+            <a href="{{ route('admin.'.$type) }}" class="btn btn-secondary">Batal</a>
         </div>
     </form>
 </div>

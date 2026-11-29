@@ -11,6 +11,41 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/sidebarSeller.css') }}">
     @stack('styles')
+    <style>
+        .Sidebar {
+            border-right: 1px solid #eef2f6;
+            overflow: hidden;
+        }
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+        .side-nav {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .MainWrapper {
+            background: var(--color-primary, #ff642f);
+        }
+        .topbar {
+            background: #ffffff;
+            margin: 16px 24px 0 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color, #eef2f6);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            transition: background 0.2s ease, backdrop-filter 0.2s ease, box-shadow 0.2s ease;
+        }
+        .topbar.scrolled {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+        }
+    </style>
 </head>
 <body>
     <div class="Layout">
@@ -167,7 +202,7 @@
                         </div>
                         <div class="user-meta-info">
                             <span class="user-store-name">
-                                {{ auth()->user()?->toko?->nama_toko ?? 'Warung Makan Barokah' }}
+                                {{ auth()->user()?->toko?->nama_toko ?? auth()->user()?->nama ?? 'Toko Seller' }}
                             </span>
                             <span class="user-role-tag">SELLER</span>
                         </div>
@@ -226,6 +261,13 @@
                 submenu.hidden = expanded;
             });
         });
+
+        const topbar = document.querySelector('.topbar');
+        if (topbar) {
+            window.addEventListener('scroll', function () {
+                topbar.classList.toggle('scrolled', window.scrollY > 10);
+            }, { passive: true });
+        }
     </script>
 </body>
 </html>
