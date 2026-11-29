@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{AdminController, CustomerFeedbackController, PesananController, UserController,};
+use App\Http\Controllers\{AdminController, AdminFeedbackController, CustomerFeedbackController, PesananController, UserController,};
 use App\Http\Controllers\Seller\{TokoController, DashboardController, ProdukController, StokController, RiwayatController, LaporanController, PesananController  as SellerPesananController};
 
 Route::get('/register', [UserController::class, 'tampilkanFormDaftar'])->name('register');
@@ -33,6 +33,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     foreach (['stores', 'products', 'orders', 'payments', 'queues', 'stock-history'] as $resource) {
         Route::get($resource, fn(\Illuminate\Http\Request $request) => app(AdminController::class)->resource($request, $resource))->name($resource);
     }
+
+    Route::get('feedback', [AdminFeedbackController::class, 'index'])->name('feedback');
+    Route::get('feedback/{feedback}', [AdminFeedbackController::class, 'show'])->name('feedback.show');
+    Route::patch('feedback/{feedback}/read', [AdminFeedbackController::class, 'markRead'])->name('feedback.read');
+    Route::delete('feedback/{feedback}', [AdminFeedbackController::class, 'destroy'])->name('feedback.destroy');
 });
 
 Route::middleware(['auth'])->group(function () {

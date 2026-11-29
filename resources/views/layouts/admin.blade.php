@@ -228,6 +228,7 @@
                 <nav class="side-nav">
                     @php
                         $monitoringGroupActive = request()->routeIs('admin.orders*', 'admin.payments*', 'admin.queues*', 'admin.stock-history*');
+                        $unreadFeedback = \App\Models\Feedback::where('status', 'baru')->count();
                     @endphp
 
                     <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
@@ -262,6 +263,20 @@
                         <div class="side-nav-content">
                             <span class="side-nav-icon"><i class="fa-solid fa-bowl-food"></i></span>
                             <span>Produk Menu</span>
+                        </div>
+                    </a>
+
+                    <a class="{{ request()->routeIs('admin.feedback*') ? 'active' : '' }}" href="{{ route('admin.feedback') }}">
+                        <div class="side-nav-content" style="justify-content:space-between;">
+                            <span style="display:flex;align-items:center;gap:8px;">
+                                <span class="side-nav-icon"><i class="fa-solid fa-comments"></i></span>
+                                <span>Feedback</span>
+                            </span>
+                            @if($unreadFeedback > 0)
+                                <span style="background:#ff642f;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;min-width:20px;text-align:center;line-height:18px;">
+                                    {{ $unreadFeedback > 99 ? '99+' : $unreadFeedback }}
+                                </span>
+                            @endif
                         </div>
                     </a>
 
